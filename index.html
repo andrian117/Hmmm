@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kamu Suka Aku? ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd6e0, #fff5f8);
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            width: min(90%, 500px);
+            padding: 40px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 80, 120, 0.2);
+            animation: pop 0.8s ease;
+        }
+
+        .emoji {
+            font-size: 70px;
+            animation: bounce 1.5s infinite;
+        }
+
+        h1 {
+            margin: 15px 0;
+            color: #ff4d6d;
+            font-size: 32px;
+        }
+
+        p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        button {
+            padding: 14px 30px;
+            margin: 5px;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+        }
+
+        #iya {
+            background: #ff4d6d;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
+        }
+
+        #nggak {
+            background: #777;
+        }
+
+        #counter {
+            margin-top: 15px;
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        #hasil {
+            margin-top: 20px;
+            color: #ff4d6d;
+        }
+
+        .flower {
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 30px;
+            transition:
+                transform 2s ease,
+                opacity 2s ease;
+        }
+
+        @keyframes pop {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <div class="emoji">🥰</div>
+
+        <h1>Kamu suka aku nggak? 😝❤️</h1>
+
+        <p>Jawab jujur ya... jangan malu-malu 😜</p>
+
+        <button id="iya" onclick="love()">
+            Iya ❤️
+        </button>
+
+        <button id="nggak" onclick="nope()">
+            Nggak 😜
+        </button>
+
+        <div id="counter"></div>
+
+        <h2 id="hasil"></h2>
+
+    </div>
+
+
+    <script>
+
+        let jumlahNggak = 0;
+
+        function nope() {
+
+            jumlahNggak++;
+
+            document.getElementById("counter").innerText =
+                jumlahNggak + " / 10";
+
+            const tombol = document.getElementById("nggak");
+
+            /*
+                Setelah 10 kali klik,
+                tombol Nggak berubah menjadi Iya
+            */
+
+            if (jumlahNggak >= 10) {
+
+                tombol.innerText = "Iya 😍";
+
+                tombol.style.background = "#ff4d6d";
+
+                tombol.onclick = love;
+
+                return;
+            }
+
+            /*
+                Tombol berpindah ke posisi acak
+            */
+
+            tombol.style.position = "fixed";
+
+            const maxX =
+                window.innerWidth - tombol.offsetWidth;
+
+            const maxY =
+                window.innerHeight - tombol.offsetHeight;
+
+            tombol.style.left =
+                Math.random() * maxX + "px";
+
+            tombol.style.top =
+                Math.random() * maxY + "px";
+        }
+
+
+        function love() {
+
+            /*
+                Membuat 60 bunga dan hati
+            */
+
+            for (let i = 0; i < 60; i++) {
+
+                const flower =
+                    document.createElement("span");
+
+                const flowers = [
+                    "🌸",
+                    "🌺",
+                    "🌷",
+                    "💐",
+                    "🌹",
+                    "❤️",
+                    "💖",
+                    "💕"
+                ];
+
+                flower.innerHTML =
+                    flowers[
+                        Math.floor(
+                            Math.random() * flowers.length
+                        )
+                    ];
+
+                flower.classList.add("flower");
+
+                document.body.appendChild(flower);
+
+
+                /*
+                    Posisi tujuan acak
+                */
+
+                const x =
+                    (Math.random() - 0.5)
+                    * window.innerWidth;
+
+                const y =
+                    (Math.random() - 0.5)
+                    * window.innerHeight;
+
+                const rotation =
+                    Math.random() * 720;
+
+
+                /*
+                    Animasi bunga
+                */
+
+                setTimeout(() => {
+
+                    flower.style.transform =
+                        `translate(${x}px, ${y}px)
+                         rotate(${rotation}deg)
+                         scale(${Math.random() + 0.5})`;
+
+                    flower.style.opacity = "0";
+
+                }, 50);
+
+
+                /*
+                    Hapus bunga setelah animasi
+                */
+
+                setTimeout(() => {
+
+                    flower.remove();
+
+                }, 2200);
+            }
+
+
+            /*
+                Tampilkan pesan
+            */
+
+            document.getElementById("hasil").innerText =
+                "YEAY! Aku tahu kamu suka aku! 😝❤️🌸";
+
+            document.getElementById("counter").innerText = "";
+
+        }
+
+    </script>
+
+</body>
+      </html>
